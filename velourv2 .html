@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VÉLOUR — Women's Footwear</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0a0a0a;--offblack:#111111;--charcoal:#1c1c1c;
+  --gold:#c9a84c;--goldlt:#e8c97a;
+  --cream:#f5f2eb;--offwhite:#fafaf7;
+  --mid:#888880;--bd:rgba(201,168,76,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--black);font-family:'Inter',sans-serif;cursor:none;}
+
+/* CURSOR */
+#cd{position:fixed;width:7px;height:7px;border-radius:50%;background:var(--gold);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
+#cr{position:fixed;width:32px;height:32px;border-radius:50%;border:1px solid rgba(201,168,76,.55);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .3s;}
+body.hov #cr{width:52px;height:52px;border-color:var(--gold);}
+
+/* PAGE TRANSITION */
+#overlay{position:fixed;inset:0;z-index:500;background:var(--black);transform:scaleY(0);transform-origin:bottom;transition:transform .55s cubic-bezier(.76,0,.24,1);pointer-events:none;}
+#overlay.in{transform:scaleY(1);transform-origin:bottom;pointer-events:all;}
+#overlay.out{transform:scaleY(0);transform-origin:top;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.3rem 5%;background:rgba(10,10,10,.0);}
+nav.scrolled{background:rgba(10,10,10,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--bd);}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;letter-spacing:6px;text-transform:uppercase;color:var(--cream);text-decoration:none;cursor:none;}
+.logo span{color:var(--gold);}
+.navl{display:flex;gap:2.8rem;list-style:none;}
+.navl a{font-size:.63rem;letter-spacing:3px;text-transform:uppercase;color:rgba(245,242,235,.5);text-decoration:none;transition:color .3s;cursor:none;position:relative;}
+.navl a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--gold);transition:width .4s;}
+.navl a:hover,.navl a.active{color:var(--cream);}
+.navl a:hover::after,.navl a.active::after{width:100%;}
+.navr{display:flex;align-items:center;gap:1.5rem;}
+.navr a{font-size:.63rem;letter-spacing:3px;text-transform:uppercase;color:rgba(245,242,235,.5);text-decoration:none;cursor:none;transition:color .3s;}
+.navr a:hover{color:var(--gold);}
+.nav-bag{background:var(--gold);color:var(--black);border:none;padding:.5rem 1.3rem;font-size:.6rem;letter-spacing:3px;text-transform:uppercase;font-family:'Inter',sans-serif;font-weight:600;cursor:none;transition:all .3s;}
+.nav-bag:hover{background:var(--goldlt);}
+
+/* PAGES */
+.page{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;display:none;}
+.page.active{display:block;}
+.page::-webkit-scrollbar{width:3px;}
+.page::-webkit-scrollbar-thumb{background:var(--gold);}
+
+/* ════════════════════════════
+   HOME PAGE
+════════════════════════════ */
+#page-home{background:var(--black);}
+
+/* HERO */
+.home-hero{height:100vh;position:relative;display:flex;align-items:flex-end;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=1920&h=1080&fit=crop&q=90');background-size:cover;background-position:center;animation:slowZoom 14s ease-in-out infinite alternate;}
+@keyframes slowZoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.25) 0%,rgba(10,10,10,.0) 25%,rgba(10,10,10,.55) 70%,rgba(10,10,10,.96) 100%);}
+.hero-content{position:relative;z-index:2;padding:0 5% 5rem;display:flex;justify-content:space-between;align-items:flex-end;width:100%;}
+.hero-eyebrow{font-size:.58rem;letter-spacing:6px;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;display:block;animation:fuL .9s ease both .3s;}
+.hero-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(4rem,8.5vw,8rem);font-weight:300;line-height:.88;color:var(--cream);animation:fuL .9s ease both .5s;letter-spacing:-1px;}
+.hero-h1 strong{display:block;font-weight:700;font-style:italic;color:var(--gold);}
+.hero-right{text-align:right;padding-bottom:.5rem;animation:fuL .9s ease both .7s;max-width:300px;}
+.hero-right p{font-size:.8rem;color:rgba(245,242,235,.55);line-height:1.85;margin-bottom:1.8rem;}
+.hero-cta{display:inline-flex;align-items:center;gap:.8rem;font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--cream);text-decoration:none;cursor:none;border-bottom:1px solid rgba(245,242,235,.3);padding-bottom:.3rem;transition:color .3s,border-color .3s;}
+.hero-cta:hover{color:var(--gold);border-color:var(--gold);}
+.hero-cta .arr{transition:transform .3s;}
+.hero-cta:hover .arr{transform:translateX(5px);}
+.scroll-cue{position:absolute;right:3rem;top:50%;transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:.6rem;}
+.sc-line{width:1px;height:80px;background:linear-gradient(var(--gold),transparent);animation:scL 2s ease-in-out infinite;}
+@keyframes scL{0%,100%{opacity:.3}50%{opacity:1}}
+.sc-label{font-size:.5rem;letter-spacing:4px;text-transform:uppercase;color:rgba(201,168,76,.6);writing-mode:vertical-lr;}
+@keyframes fuL{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* MARQUEE */
+.mq-wrap{overflow:hidden;padding:.85rem 0;background:var(--gold);}
+.mq-track{display:flex;animation:mq 20s linear infinite;white-space:nowrap;}
+.mq-track span{font-size:.58rem;letter-spacing:5px;text-transform:uppercase;color:var(--black);padding:0 2.5rem;font-weight:600;}
+.mq-track b{font-weight:800;opacity:.5;}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* FEATURED */
+.featured{background:var(--offblack);padding:6rem 5%;}
+.sec-hd{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3.5rem;}
+.s-eye{font-size:.57rem;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem;display:block;}
+.s-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:600;color:var(--cream);}
+.s-link{font-size:.6rem;letter-spacing:3px;text-transform:uppercase;color:var(--mid);background:none;border:none;cursor:none;transition:color .3s;}
+.s-link:hover{color:var(--gold);}
+.prod-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.prc{position:relative;cursor:none;}
+.prc-img{aspect-ratio:3/4;overflow:hidden;background:var(--charcoal);margin-bottom:1rem;position:relative;}
+.prc-img img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.16,1,.3,1);}
+.prc:hover .prc-img img{transform:scale(1.08);}
+.prc-badge{position:absolute;top:.8rem;left:.8rem;z-index:2;font-size:.52rem;letter-spacing:2px;text-transform:uppercase;padding:.25rem .65rem;font-weight:600;}
+.bn{background:var(--gold);color:var(--black);}
+.bs{background:var(--charcoal);color:var(--cream);border:1px solid rgba(245,242,235,.15);}
+.prc-brand{font-size:.54rem;letter-spacing:2px;text-transform:uppercase;color:var(--mid);margin-bottom:.2rem;}
+.prc-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--cream);margin-bottom:.4rem;}
+.prc-foot{display:flex;align-items:center;justify-content:space-between;}
+.prc-price{font-size:.95rem;font-weight:600;color:var(--gold);font-family:'Cormorant Garamond',serif;}
+.prc-old{font-size:.78rem;color:var(--mid);text-decoration:line-through;margin-left:.4rem;}
+.prc-add{background:transparent;border:1px solid rgba(201,168,76,.3);color:var(--gold);padding:.4rem .9rem;font-size:.55rem;letter-spacing:2px;text-transform:uppercase;font-family:'Inter',sans-serif;cursor:none;transition:all .3s;}
+.prc-add:hover{background:var(--gold);color:var(--black);border-color:var(--gold);}
+.prc-add-overlay{position:absolute;bottom:0;left:0;right:0;background:rgba(10,10,10,.88);color:var(--cream);border:none;padding:.75rem;font-size:.58rem;letter-spacing:2px;text-transform:uppercase;font-family:'Inter',sans-serif;cursor:none;transform:translateY(100%);opacity:0;transition:all .3s cubic-bezier(.16,1,.3,1);}
+.prc:hover .prc-add-overlay{transform:translateY(0);opacity:1;}
+.prc-add-overlay:hover{background:var(--gold);color:var(--black);}
+
+/* CATEGORIES */
+.cats-sec{background:var(--black);padding:6rem 5%;}
+.cats-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:1.2rem;height:65vh;}
+.cat-card{position:relative;overflow:hidden;cursor:none;}
+.cat-card img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.16,1,.3,1);display:block;}
+.cat-card:hover img{transform:scale(1.07);}
+.cat-card::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,10,.75) 0%,transparent 55%);}
+.cat-label{position:absolute;bottom:0;left:0;right:0;padding:1.5rem;z-index:2;}
+.cat-label h3{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--cream);margin-bottom:.15rem;}
+.cat-label p{font-size:.55rem;letter-spacing:3px;text-transform:uppercase;color:rgba(245,242,235,.55);}
+.cat-big{grid-row:span 2;}
+.cat-card .cat-cta{position:absolute;top:1rem;right:1rem;z-index:2;background:rgba(10,10,10,.6);border:1px solid var(--bd);color:var(--gold);font-size:.52rem;letter-spacing:2px;text-transform:uppercase;padding:.3rem .7rem;opacity:0;transition:opacity .3s;cursor:none;}
+.cat-card:hover .cat-cta{opacity:1;}
+
+/* BRAND STRIP */
+.brand-strip{background:var(--charcoal);padding:5rem 5%;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.bs-text .s-eye{margin-bottom:.8rem;}
+.bs-text h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:300;color:var(--cream);line-height:1.1;margin-bottom:1.5rem;}
+.bs-text h2 em{font-style:italic;color:var(--gold);}
+.bs-text p{font-size:.83rem;color:var(--mid);line-height:1.9;margin-bottom:2rem;}
+.bs-text button{background:var(--gold);color:var(--black);border:none;padding:.9rem 2.2rem;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;font-family:'Inter',sans-serif;font-weight:600;cursor:none;transition:all .3s;}
+.bs-text button:hover{background:var(--goldlt);}
+.bs-img{overflow:hidden;}
+.bs-img img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;transition:transform 1.2s ease;}
+.bs-img:hover img{transform:scale(1.04);}
+
+/* REVIEWS */
+.reviews-sec{background:var(--offblack);padding:6rem 5%;}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.rev-card{padding:2rem;border:1px solid rgba(245,242,235,.06);transition:border-color .4s,transform .4s;cursor:none;}
+.rev-card:hover{border-color:rgba(201,168,76,.25);transform:translateY(-4px);}
+.rev-stars{color:var(--gold);font-size:.78rem;margin-bottom:.9rem;}
+.rev-q{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.95rem;font-weight:300;color:rgba(245,242,235,.7);line-height:1.8;margin-bottom:1.4rem;}
+.rev-person{display:flex;align-items:center;gap:.8rem;}
+.rev-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,rgba(201,168,76,.2),rgba(201,168,76,.4));display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;color:var(--gold);flex-shrink:0;border:1px solid var(--bd);}
+.rev-nm{font-size:.82rem;font-weight:600;color:var(--cream);}
+.rev-ct{font-size:.6rem;letter-spacing:1px;color:var(--mid);}
+
+/* NEWSLETTER */
+.nl-sec{background:var(--black);padding:7rem 5%;text-align:center;position:relative;overflow:hidden;}
+.nl-sec::before{content:'';position:absolute;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.05),transparent 60%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;}
+.nl-sec h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:300;color:var(--cream);margin-bottom:.8rem;}
+.nl-sec h2 em{font-style:italic;color:var(--gold);}
+.nl-sec p{font-size:.8rem;color:var(--mid);max-width:380px;margin:0 auto 2.5rem;line-height:1.85;}
+.nl-form{display:flex;max-width:420px;margin:0 auto;}
+.nl-form input{flex:1;background:rgba(245,242,235,.05);border:1px solid rgba(245,242,235,.1);border-right:none;color:var(--cream);padding:.9rem 1.4rem;font-family:'Inter',sans-serif;font-size:.82rem;outline:none;transition:border-color .3s;}
+.nl-form input:focus{border-color:rgba(201,168,76,.4);}
+.nl-form input::placeholder{color:rgba(245,242,235,.25);}
+.nl-form button{background:var(--gold);color:var(--black);border:none;padding:.9rem 1.6rem;font-size:.6rem;letter-spacing:2px;text-transform:uppercase;font-family:'Inter',sans-serif;font-weight:600;cursor:none;transition:background .3s;white-space:nowrap;}
+.nl-form button:hover{background:var(--goldlt);}
+
+/* FOOTER */
+.footer{background:var(--offblack);padding:5rem 5% 2.5rem;border-top:1px solid rgba(245,242,235,.06);}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:4rem;}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;letter-spacing:6px;color:var(--cream);display:block;margin-bottom:1rem;}
+.footer-logo span{color:var(--gold);}
+.footer-desc{font-size:.8rem;color:var(--mid);line-height:1.8;max-width:220px;}
+.footer-col-title{font-size:.55rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:1.3rem;display:block;}
+.footer-col ul{list-style:none;}
+.footer-col li{margin-bottom:.65rem;}
+.footer-col a{font-size:.8rem;color:var(--mid);text-decoration:none;transition:color .3s;cursor:none;}
+.footer-col a:hover{color:var(--cream);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(245,242,235,.06);padding-top:2rem;}
+.footer-bottom p{font-size:.7rem;color:var(--mid);opacity:.5;}
+.socs{display:flex;gap:.7rem;}
+.soc{width:34px;height:34px;border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:.7rem;color:var(--mid);text-decoration:none;cursor:none;transition:all .3s;}
+.soc:hover{border-color:var(--gold);color:var(--gold);}
+
+/* ════════════════════════════
+   COLLECTION PAGE
+════════════════════════════ */
+#page-collection{background:var(--offwhite);}
+.col-header{min-height:35vh;background:var(--black);display:flex;align-items:flex-end;padding:0 5% 3.5rem;position:relative;overflow:hidden;}
+.col-header::before{content:'';position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1515347619252-60a4bf4fff4f?w=1400&h=500&fit=crop&q=85');background-size:cover;background-position:center 30%;opacity:.25;}
+.col-header::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(10,10,10,.3),rgba(10,10,10,.92));}
+.col-header-text{position:relative;z-index:2;}
+.col-eyebrow{font-size:.57rem;letter-spacing:6px;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem;display:block;}
+.col-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:300;color:var(--cream);}
+.col-filters{background:var(--offwhite);padding:1.5rem 5%;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;border-bottom:1px solid rgba(0,0,0,.07);position:sticky;top:0;z-index:50;}
+.cf-lbl{font-size:.56rem;letter-spacing:3px;text-transform:uppercase;color:var(--mid);margin-right:.3rem;}
+.cfb{background:transparent;border:1px solid rgba(0,0,0,.12);color:#666;padding:.38rem .95rem;font-size:.56rem;letter-spacing:2px;text-transform:uppercase;font-family:'Inter',sans-serif;cursor:none;transition:all .3s;}
+.cfb:hover,.cfb.on{background:var(--black);color:var(--cream);border-color:var(--black);}
+.col-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:rgba(0,0,0,.06);padding:2px;}
+.col-grid>*{background:var(--offwhite);}
+.cpd{position:relative;cursor:none;padding:1.4rem;}
+.cpd-img{aspect-ratio:3/4;overflow:hidden;background:#ece9e1;margin-bottom:1.1rem;position:relative;}
+.cpd-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1);}
+.cpd:hover .cpd-img img{transform:scale(1.07);}
+.cpd-badge{position:absolute;top:.7rem;left:.7rem;z-index:2;font-size:.5rem;letter-spacing:2px;text-transform:uppercase;padding:.22rem .6rem;font-weight:600;}
+.cpd-wish{position:absolute;top:.7rem;right:.7rem;z-index:2;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.9);border:none;font-size:.8rem;cursor:none;color:#aaa;display:flex;align-items:center;justify-content:center;opacity:0;transition:all .3s;}
+.cpd:hover .cpd-wish{opacity:1;}
+.cpd-wish:hover,.cpd-wish.lk{background:var(--black);color:var(--gold);}
+.cpd-add-ov{position:absolute;bottom:0;left:0;right:0;background:var(--black);color:var(--cream);border:none;padding:.65rem;font-size:.56rem;letter-spacing:2px;text-transform:uppercase;font-family:'Inter',sans-serif;cursor:none;transform:translateY(100%);opacity:0;transition:all .3s cubic-bezier(.16,1,.3,1);}
+.cpd:hover .cpd-add-ov{transform:translateY(0);opacity:1;}
+.cpd-add-ov:hover{background:var(--gold);color:var(--black);}
+.cpd-brand{font-size:.52rem;letter-spacing:2px;text-transform:uppercase;color:var(--mid);margin-bottom:.2rem;}
+.cpd-name{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:600;color:var(--black);margin-bottom:.3rem;}
+.cpd-row{display:flex;align-items:center;justify-content:space-between;}
+.cpd-pr{font-size:.95rem;font-weight:600;color:var(--black);font-family:'Cormorant Garamond',serif;}
+.cpd-was{font-size:.75rem;color:var(--mid);text-decoration:line-through;margin-left:.3rem;}
+.cpd-stars{font-size:.6rem;color:var(--gold);margin-top:.3rem;}
+.cpd-stars span{color:var(--mid);}
+
+/* ════════════════════════════
+   ABOUT PAGE
+════════════════════════════ */
+#page-about{background:var(--black);}
+.about-hero{height:70vh;position:relative;display:flex;align-items:center;overflow:hidden;}
+.about-hero::before{content:'';position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=1600&h=900&fit=crop&q=85');background-size:cover;background-position:center;opacity:.3;animation:slowZoom 14s ease-in-out infinite alternate;}
+.about-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.9) 40%,transparent 100%);}
+.about-hero-c{position:relative;z-index:2;padding:0 5%;}
+.about-hero-c p{font-size:.6rem;letter-spacing:6px;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
+.about-hero-c h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,6vw,5.5rem);font-weight:300;color:var(--cream);line-height:1.0;}
+.about-hero-c h1 em{font-style:italic;color:var(--gold);}
+.about-body{background:var(--offblack);padding:6rem 5%;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;margin-bottom:6rem;}
+.ag-img{overflow:hidden;}
+.ag-img img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;transition:transform 1.2s ease;}
+.ag-img:hover img{transform:scale(1.04);}
+.ag-text .s-eye{margin-bottom:.8rem;}
+.ag-text h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:300;color:var(--cream);margin-bottom:1.5rem;line-height:1.1;}
+.ag-text p{font-size:.85rem;color:var(--mid);line-height:2;margin-bottom:1.2rem;}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;padding:4rem 5%;border-top:1px solid rgba(245,242,235,.06);border-bottom:1px solid rgba(245,242,235,.06);}
+.stat-box{text-align:center;padding:2rem 1rem;}
+.stat-box h3{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:600;color:var(--gold);line-height:1;}
+.stat-box p{font-size:.57rem;letter-spacing:3px;text-transform:uppercase;color:var(--mid);margin-top:.5rem;}
+.promise-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;padding:4rem 5%;}
+.promise-card{padding:2.5rem;border:1px solid rgba(245,242,235,.06);transition:border-color .4s,transform .4s;cursor:none;}
+.promise-card:hover{border-color:rgba(201,168,76,.25);transform:translateY(-4px);}
+.promise-card .icon{font-size:1.8rem;margin-bottom:1rem;}
+.promise-card h4{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--gold);margin-bottom:.6rem;}
+.promise-card p{font-size:.8rem;color:var(--mid);line-height:1.8;}
+
+/* ════════════════════════════
+   CONTACT PAGE
+════════════════════════════ */
+#page-contact{background:var(--black);}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;}
+.contact-left{padding:7rem 5%;background:var(--offblack);display:flex;flex-direction:column;justify-content:center;border-right:1px solid rgba(245,242,235,.06);}
+.contact-left .s-eye{margin-bottom:.8rem;}
+.contact-left h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,3.2rem);font-weight:300;color:var(--cream);line-height:1.0;margin-bottom:1.5rem;}
+.contact-left>p{font-size:.83rem;color:var(--mid);line-height:1.9;max-width:340px;margin-bottom:2.5rem;}
+.ci-item{margin-bottom:1.8rem;}
+.ci-label{font-size:.54rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:.35rem;}
+.ci-item p,.ci-item a{font-size:.85rem;color:var(--mid);text-decoration:none;line-height:1.6;transition:color .3s;cursor:none;}
+.ci-item a:hover{color:var(--cream);}
+
+/* MAP */
+.map-box{margin-top:2rem;border:1px solid var(--bd);overflow:hidden;}
+.map-box iframe{width:100%;height:220px;border:none;display:block;filter:grayscale(80%) invert(90%) contrast(85%);}
+
+.contact-right{padding:7rem 5%;display:flex;flex-direction:column;justify-content:center;}
+.contact-right .s-eye{margin-bottom:.8rem;}
+.contact-right h2{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--cream);margin-bottom:2.5rem;}
+.form-group{margin-bottom:1.5rem;}
+.form-group label{display:block;font-size:.53rem;letter-spacing:3px;text-transform:uppercase;color:var(--mid);margin-bottom:.55rem;}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:transparent;border:none;border-bottom:1px solid rgba(245,242,235,.15);color:var(--cream);padding:.75rem 0;font-family:'Inter',sans-serif;font-size:.85rem;outline:none;transition:border-color .3s;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-bottom-color:var(--gold);}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(245,242,235,.2);}
+.form-group textarea{resize:none;height:90px;}
+.form-group select{appearance:none;-webkit-appearance:none;}
+.form-group select option{background:var(--offblack);color:var(--cream);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.submit-btn{background:var(--gold);color:var(--black);border:none;padding:.95rem 2.5rem;font-size:.63rem;letter-spacing:3px;text-transform:uppercase;font-family:'Inter',sans-serif;font-weight:600;cursor:none;transition:background .3s,transform .3s;margin-top:.5rem;}
+.submit-btn:hover{background:var(--goldlt);transform:translateY(-2px);}
+
+/* TOAST */
+#toast{position:fixed;bottom:2.5rem;left:50%;transform:translateX(-50%) translateY(12px);background:var(--gold);color:var(--black);padding:.75rem 2rem;font-size:.63rem;letter-spacing:2px;text-transform:uppercase;z-index:600;opacity:0;transition:opacity .4s,transform .4s;pointer-events:none;white-space:nowrap;font-weight:600;}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.16,1,.3,1);}
+.rv.vis{opacity:1;transform:translateY(0);}
+.rvl{opacity:0;transform:translateX(-22px);transition:opacity .9s ease,transform .9s cubic-bezier(.16,1,.3,1);}
+.rvl.vis{opacity:1;transform:translateX(0);}
+.rvr{opacity:0;transform:translateX(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.16,1,.3,1);}
+.rvr.vis{opacity:1;transform:translateX(0);}
+</style>
+</head>
+<body>
+<div id="cd"></div><div id="cr"></div>
+<div id="overlay"></div>
+<div id="toast"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="logo" href="#" onclick="goto('home');return false;">VÉL<span>OUR</span></a>
+  <ul class="navl">
+    <li><a href="#" onclick="goto('home');return false;" class="active" data-p="home">Home</a></li>
+    <li><a href="#" onclick="goto('collection');return false;" data-p="collection">Collection</a></li>
+    <li><a href="#" onclick="goto('about');return false;" data-p="about">About</a></li>
+    <li><a href="#" onclick="goto('contact');return false;" data-p="contact">Contact</a></li>
+  </ul>
+  <div class="navr">
+    <a href="#" onclick="showToast('Wishlist coming soon ♡');return false;">Wishlist</a>
+    <button class="nav-bag" onclick="showToast('🛍️ Your bag is empty')">Bag (0)</button>
+  </div>
+</nav>
+
+<!-- ══════════════════
+     HOME
+══════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <div class="home-hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div>
+        <span class="hero-eyebrow">✦ SS25 Collection — New Arrivals</span>
+        <h1 class="hero-h1">Walk Into<br><strong>Your World</strong></h1>
+      </div>
+      <div class="hero-right">
+        <p>Handcrafted luxury footwear for the modern Indian woman — where elegance meets extraordinary comfort.</p>
+        <a class="hero-cta" href="#" onclick="goto('collection');return false;">Explore Collection <span class="arr">→</span></a>
+      </div>
+    </div>
+    <div class="scroll-cue"><div class="sc-line"></div><span class="sc-label">Scroll</span></div>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="mq-wrap">
+    <div class="mq-track">
+      <span>Heels</span><b> ✦ </b><span>Sandals</span><b> ✦ </b><span>Sneakers</span><b> ✦ </b><span>Loafers</span><b> ✦ </b><span>Mules</span><b> ✦ </b><span>Boots</span><b> ✦ </b><span>Wedges</span><b> ✦ </b><span>Slippers</span><b> ✦ </b><span>Platforms</span><b> ✦ </b>
+      <span>Heels</span><b> ✦ </b><span>Sandals</span><b> ✦ </b><span>Sneakers</span><b> ✦ </b><span>Loafers</span><b> ✦ </b><span>Mules</span><b> ✦ </b><span>Boots</span><b> ✦ </b><span>Wedges</span><b> ✦ </b><span>Slippers</span><b> ✦ </b><span>Platforms</span><b> ✦ </b>
+    </div>
+  </div>
+
+  <!-- FEATURED -->
+  <div class="featured">
+    <div class="sec-hd rv">
+      <div><span class="s-eye">✦ Editor's Picks</span><h2 class="s-title">This Season's Favourites</h2></div>
+      <button class="s-link" onclick="goto('collection')">View Full Collection →</button>
+    </div>
+    <div class="prod-row">
+      <div class="prc rv" style="transition-delay:.05s">
+        <div class="prc-img">
+          <span class="prc-badge bn">New</span>
+          <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500&h=660&fit=crop&q=85" alt="Rose Petal Stiletto" loading="lazy">
+          <button class="prc-add-overlay" onclick="showToast('Rose Petal Stiletto added ✓')">Add to Bag</button>
+        </div>
+        <div class="prc-brand">GlamStep Signature</div>
+        <div class="prc-name">Rose Petal Stiletto</div>
+        <div class="prc-foot"><div><span class="prc-price">₹4,299</span></div><button class="prc-add" onclick="showToast('Added ✓')">+ Bag</button></div>
+      </div>
+      <div class="prc rv" style="transition-delay:.1s">
+        <div class="prc-img">
+          <span class="prc-badge bs">−30%</span>
+          <img src="https://images.unsplash.com/photo-1515347619252-60a4bf4fff4f?w=500&h=660&fit=crop&q=85" alt="Golden Hour Mule" loading="lazy">
+          <button class="prc-add-overlay" onclick="showToast('Golden Hour Mule added ✓')">Add to Bag</button>
+        </div>
+        <div class="prc-brand">Luxe Edit</div>
+        <div class="prc-name">Golden Hour Mule</div>
+        <div class="prc-foot"><div><span class="prc-price">₹2,799</span><span class="prc-old">₹3,999</span></div><button class="prc-add" onclick="showToast('Added ✓')">+ Bag</button></div>
+      </div>
+      <div class="prc rv" style="transition-delay:.15s">
+        <div class="prc-img">
+          <span class="prc-badge bn">New</span>
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=660&fit=crop&q=85" alt="Cloud Nine Sneaker" loading="lazy">
+          <button class="prc-add-overlay" onclick="showToast('Cloud Nine Sneaker added ✓')">Add to Bag</button>
+        </div>
+        <div class="prc-brand">ActiveGlam</div>
+        <div class="prc-name">Cloud Nine Sneaker</div>
+        <div class="prc-foot"><div><span class="prc-price">₹5,499</span></div><button class="prc-add" onclick="showToast('Added ✓')">+ Bag</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES GRID -->
+  <div class="cats-sec">
+    <div class="sec-hd rv">
+      <div><span class="s-eye">✦ Browse By Style</span><h2 class="s-title">Shop Categories</h2></div>
+    </div>
+    <div class="cats-grid rv">
+      <div class="cat-card cat-big" onclick="goto('collection')">
+        <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=700&h=900&fit=crop&q=85" alt="Heels">
+        <button class="cat-cta">Shop Now</button>
+        <div class="cat-label"><h3>Heels</h3><p>128 Styles</p></div>
+      </div>
+      <div class="cat-card" onclick="goto('collection')">
+        <img src="https://images.unsplash.com/photo-1603487742131-4160ec999306?w=500&h=380&fit=crop&q=85" alt="Sandals">
+        <button class="cat-cta">Shop Now</button>
+        <div class="cat-label"><h3>Sandals</h3><p>94 Styles</p></div>
+      </div>
+      <div class="cat-card" onclick="goto('collection')">
+        <img src="https://images.unsplash.com/photo-1638891520960-4afabaddef11?w=500&h=380&fit=crop&q=85" alt="Slippers">
+        <button class="cat-cta">Shop Now</button>
+        <div class="cat-label"><h3>Slippers</h3><p>52 Styles</p></div>
+      </div>
+      <div class="cat-card" onclick="goto('collection')">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=380&fit=crop&q=85" alt="Sneakers">
+        <button class="cat-cta">Shop Now</button>
+        <div class="cat-label"><h3>Sneakers</h3><p>76 Styles</p></div>
+      </div>
+      <div class="cat-card" onclick="goto('collection')">
+        <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=500&h=380&fit=crop&q=85" alt="Boots">
+        <button class="cat-cta">Shop Now</button>
+        <div class="cat-label"><h3>Boots</h3><p>38 Styles</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BRAND STORY STRIP -->
+  <div class="brand-strip">
+    <div class="bs-text rv">
+      <span class="s-eye">✦ Our Philosophy</span>
+      <h2>Made For Women<br>Who <em>Never Settle</em></h2>
+      <p>Founded in Mumbai in 2017, VÉLOUR began with one belief — every woman deserves shoes as extraordinary as she is. We handcraft each pair with the finest leathers and master craftsmanship.</p>
+      <button onclick="goto('about')">Our Story →</button>
+    </div>
+    <div class="bs-img rv">
+      <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=700&h=520&fit=crop&q=85" alt="Craftsmanship">
+    </div>
+  </div>
+
+  <!-- REVIEWS -->
+  <div class="reviews-sec">
+    <div class="sec-hd rv">
+      <div><span class="s-eye">✦ Our Community</span><h2 class="s-title">What She Said</h2></div>
+    </div>
+    <div class="rev-grid">
+      <div class="rev-card rv" style="transition-delay:.04s">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-q">"I wore the Rose Petal Stilettos to my sister's wedding and received more compliments on my shoes than the décor. Unbelievable quality."</p>
+        <div class="rev-person"><div class="rev-av">P</div><div><div class="rev-nm">Priya Sharma</div><div class="rev-ct">Mumbai · Verified Buyer</div></div></div>
+      </div>
+      <div class="rev-card rv" style="transition-delay:.08s">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-q">"Cloud Nine Sneakers — wore them 10 hours at a conference, zero pain. Already ordered two more colors. Nothing compares."</p>
+        <div class="rev-person"><div class="rev-av">A</div><div><div class="rev-nm">Ananya Reddy</div><div class="rev-ct">Bangalore · Verified Buyer</div></div></div>
+      </div>
+      <div class="rev-card rv" style="transition-delay:.12s">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-q">"The packaging alone is a luxury experience. The Block Heel is my new everyday essential — I get stopped on the street constantly."</p>
+        <div class="rev-person"><div class="rev-av">R</div><div><div class="rev-nm">Riya Mehta</div><div class="rev-ct">Delhi · Verified Buyer</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <div class="nl-sec rv">
+    <span class="s-eye" style="display:block;margin-bottom:1rem">✦ Stay in the Loop</span>
+    <h2>Join the <em>VÉLOUR</em> World</h2>
+    <p>New drops, exclusive offers, and style stories curated for you — straight to your inbox.</p>
+    <div class="nl-form">
+      <input type="email" placeholder="Your email address" id="nlem">
+      <button onclick="nlSub()">Subscribe</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-top">
+      <div>
+        <a class="footer-logo" href="#">VÉL<span>OUR</span></a>
+        <p class="footer-desc">Luxury women's footwear crafted with love in India. Every step, a statement.</p>
+      </div>
+      <div class="footer-col"><span class="footer-col-title">Shop</span><ul><li><a href="#" onclick="goto('collection');return false;">Heels & Stilettos</a></li><li><a href="#">Flat Sandals</a></li><li><a href="#">Sneakers</a></li><li><a href="#">Loafers & Mules</a></li><li><a href="#">Boots</a></li><li><a href="#">Sale</a></li></ul></div>
+      <div class="footer-col"><span class="footer-col-title">Help</span><ul><li><a href="#">Size Guide</a></li><li><a href="#">Track Order</a></li><li><a href="#">Returns</a></li><li><a href="#">FAQ</a></li><li><a href="#" onclick="goto('contact');return false;">Contact Us</a></li></ul></div>
+      <div class="footer-col"><span class="footer-col-title">Company</span><ul><li><a href="#" onclick="goto('about');return false;">About VÉLOUR</a></li><li><a href="#">Careers</a></li><li><a href="#">Sustainability</a></li><li><a href="#">Press</a></li><li><a href="#">Privacy Policy</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 VÉLOUR Footwear Pvt. Ltd. Made with ♡ in India.</p>
+      <div class="socs">
+        <a class="soc" href="#">f</a><a class="soc" href="#">in</a><a class="soc" href="#">𝕏</a><a class="soc" href="#">▶</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════
+     COLLECTION
+══════════════════ -->
+<div class="page" id="page-collection">
+  <div class="col-header">
+    <div class="col-header-text">
+      <span class="col-eyebrow">✦ SS25 Season</span>
+      <h1 class="col-title">The Collection</h1>
+    </div>
+  </div>
+  <div class="col-filters">
+    <span class="cf-lbl">Filter:</span>
+    <button class="cfb on" onclick="filterCat(this,'all')">All</button>
+    <button class="cfb" onclick="filterCat(this,'heels')">Heels</button>
+    <button class="cfb" onclick="filterCat(this,'sandals')">Sandals</button>
+    <button class="cfb" onclick="filterCat(this,'sneakers')">Sneakers</button>
+    <button class="cfb" onclick="filterCat(this,'mules')">Mules</button>
+    <button class="cfb" onclick="filterCat(this,'boots')">Boots</button>
+    <button class="cfb" onclick="filterCat(this,'slippers')">Slippers</button>
+  </div>
+  <div class="col-grid" id="colGrid">
+    <div class="cpd" data-cat="heels"><div class="cpd-img"><span class="cpd-badge bn">New</span><button class="cpd-wish">♡</button><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=350&h=460&fit=crop&q=85" alt="Rose Petal Stiletto" loading="lazy"><button class="cpd-add-ov" onclick="showToast('Added ✓')">Add to Bag</button></div><p class="cpd-brand">GlamStep Signature</p><h4 class="cpd-name">Rose Petal Stiletto</h4><div class="cpd-row"><div><span class="cpd-pr">₹4,299</span></div></div><div class="cpd-stars">★★★★★ <span>(248)</span></div></div>
+    <div class="cpd" data-cat="mules"><div class="cpd-img"><span class="cpd-badge bs">−30%</span><button class="cpd-wish">♡</button><img src="https://images.unsplash.com/photo-1515347619252-60a4bf4fff4f?w=350&h=460&fit=crop&q=85" alt="Golden Hour Mule" loading="lazy"><button class="cpd-add-ov" onclick="showToast('Added ✓')">Add to Bag</button></div><p class="cpd-brand">Luxe Edit</p><h4 class="cpd-name">Golden Hour Mule</h4><div class="cpd-row"><div><span class="cpd-pr">₹2,799</span><span class="cpd-was">₹3,999</span></div></div><div class="cpd-stars">★★★★☆ <span>(163)</span></div></div>
+    <div class="cpd" data-cat="sneakers"><div class="cpd-img"><span class="cpd-badge bn">New</span><button class="cpd-wish">♡</button><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=350&h=460&fit=crop&q=85" alt="Cloud Nine Sneaker" loading="lazy"><button class="cpd-add-ov" onclick="showToast('Added ✓')">Add to Bag</button></div><p class="cpd-brand">ActiveGlam</p><h4 class="cpd-name">Cloud Nine Sneaker</h4><div class="cpd-row"><div><span class="cpd-pr">₹5,499</span></div></div><div class="cpd-stars">★★★★★ <span>(512)</span></div></div>
+    <div class="cpd" data-cat="heels"><div class="cpd-img"><span class="cpd-badge bs">−20%</span><button class="cpd-wish">♡</button><img src="https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?w=350&h=460&fit=crop&q=85" alt="Block Heel" loading="lazy"><button class="cpd-add-ov" onclick="showToast('Added ✓')">Add to Bag</button></div><p class="cpd-brand">Power Edit</p><h4 class="cpd-name">Midnight Block Heel</h4><div class="cpd-row"><div><span class="cpd-pr">₹3,199</span><span class="cpd-was">₹3,999</span></div></div><div class="cpd-stars">★★★★★ <span>(89)</span></div></div>
+    <div class="cpd" data-cat="sandals"><div class="cpd-img"><span class="cpd-badge bn">Hot</span><button class="cpd-wish">♡</button><img src="https://images.unsplash.com/photo-1603487742131-4160ec999306?w=350&h=460&fit=crop&q=85" alt="Strappy Sandal" loading="lazy"><button class="cpd-add-ov" onclick="showToast('Added ✓')">Add to Bag</button></div><p class="cpd-brand">Boho Edit</p><h4 class="cpd-name">Sunset Strappy Sandal</h4><div class="cpd-row"><div><span class="cpd-pr">₹3,799</span></div></div><div class="cpd-stars">★★★★★ <span>(201)</span></div></div>
+    <div class="cpd" data-cat="slippers"><div class="cpd-img"><span class="cpd-badge bs">−15%</span><button class="cpd-wish">♡</button><img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=350&h=460&fit=crop&q=85" alt="Cloud Slipper" loading="lazy"><button class="cpd-add-ov" onclick="showToast('Added ✓')">Add to Bag</button></div><p class="cpd-brand">Comfort Luxe</p><h4 class="cpd-name">Plush Cloud Slipper</h4><div class="cpd-row"><div><span class="cpd-pr">₹1,274</span><span class="cpd-was">₹1,499</span></div></div><div class="cpd-stars">★★★★☆ <span>(377)</span></div></div>
+    <div class="cpd" data-cat="sneakers"><div class="cpd-img"><span class="cpd-badge bn">New</span><button class="cpd-wish">♡</button><img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=350&h=460&fit=crop&q=85" alt="Neon Runner" loading="lazy"><button class="cpd-add-ov" onclick="showToast('Added ✓')">Add to Bag</button></div><p class="cpd-brand">ActiveGlam</p><h4 class="cpd-name">Neon Pulse Runner</h4><div class="cpd-row"><div><span class="cpd-pr">₹4,799</span></div></div><div class="cpd-stars">★★★★★ <span>(144)</span></div></div>
+    <div class="cpd" data-cat="boots"><div class="cpd-img"><span class="cpd-badge bs">−25%</span><button class="cpd-wish">♡</button><img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=350&h=460&fit=crop&q=85" alt="Ankle Boot" loading="lazy"><button class="cpd-add-ov" onclick="showToast('Added ✓')">Add to Bag</button></div><p class="cpd-brand">Winter Glam</p><h4 class="cpd-name">Luxe Ankle Boot</h4><div class="cpd-row"><div><span class="cpd-pr">₹5,099</span><span class="cpd-was">₹6,799</span></div></div><div class="cpd-stars">★★★★★ <span>(99)</span></div></div>
+    <div class="cpd" data-cat="heels"><div class="cpd-img"><span class="cpd-badge bn">New</span><button class="cpd-wish">♡</button><img src="https://images.unsplash.com/photo-1638891520960-4afabaddef11?w=350&h=460&fit=crop&q=85" alt="Kitten Heel" loading="lazy"><button class="cpd-add-ov" onclick="showToast('Added ✓')">Add to Bag</button></div><p class="cpd-brand">Glam Luxe</p><h4 class="cpd-name">Pearl Kitten Heel</h4><div class="cpd-row"><div><span class="cpd-pr">₹3,499</span></div></div><div class="cpd-stars">★★★★★ <span>(67)</span></div></div>
+    <div class="cpd" data-cat="sandals"><div class="cpd-img"><span class="cpd-badge bs">Sale</span><button class="cpd-wish">♡</button><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=350&h=460&fit=crop&q=85&sat=-50" alt="Flat Sandal" loading="lazy"><button class="cpd-add-ov" onclick="showToast('Added ✓')">Add to Bag</button></div><p class="cpd-brand">Boho Edit</p><h4 class="cpd-name">Ivory Flat Sandal</h4><div class="cpd-row"><div><span class="cpd-pr">₹1,899</span><span class="cpd-was">₹2,499</span></div></div><div class="cpd-stars">★★★★☆ <span>(188)</span></div></div>
+    <div class="cpd" data-cat="mules"><div class="cpd-img"><span class="cpd-badge bn">New</span><button class="cpd-wish">♡</button><img src="https://images.unsplash.com/photo-1515347619252-60a4bf4fff4f?w=350&h=460&fit=crop&q=85&hue=200" alt="Velvet Mule" loading="lazy"><button class="cpd-add-ov" onclick="showToast('Added ✓')">Add to Bag</button></div><p class="cpd-brand">Luxe Edit</p><h4 class="cpd-name">Velvet Slide Mule</h4><div class="cpd-row"><div><span class="cpd-pr">₹2,999</span></div></div><div class="cpd-stars">★★★★★ <span>(55)</span></div></div>
+    <div class="cpd" data-cat="boots"><div class="cpd-img"><span class="cpd-badge bn">New</span><button class="cpd-wish">♡</button><img src="https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?w=350&h=460&fit=crop&q=85&hue=40" alt="Suede Boot" loading="lazy"><button class="cpd-add-ov" onclick="showToast('Added ✓')">Add to Bag</button></div><p class="cpd-brand">Winter Glam</p><h4 class="cpd-name">Over-Knee Suede Boot</h4><div class="cpd-row"><div><span class="cpd-pr">₹7,999</span></div></div><div class="cpd-stars">★★★★★ <span>(42)</span></div></div>
+  </div>
+</div>
+
+<!-- ══════════════════
+     ABOUT
+══════════════════ -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div class="about-hero-c">
+      <p>✦ Our Story</p>
+      <h1>Made With<br><em>Soul & Craft</em></h1>
+    </div>
+  </div>
+  <div class="about-body">
+    <div class="about-grid">
+      <div class="ag-img rvl"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600&h=750&fit=crop&q=85" alt="Craftsmanship"></div>
+      <div class="ag-text rvr">
+        <span class="s-eye">✦ Who We Are</span>
+        <h2>Born From a Passion<br>For Beautiful Things</h2>
+        <p>Founded in Mumbai in 2017, VÉLOUR began with a simple belief — that every woman deserves shoes as extraordinary as she is. We set out to create footwear that doesn't make you choose between beauty and comfort.</p>
+        <p>Today, we craft over 350 unique designs each season, sourced from the finest tanneries and made by master artisans who have spent decades perfecting their craft.</p>
+      </div>
+    </div>
+    <div class="stats-row rv">
+      <div class="stat-box"><h3>12K+</h3><p>Happy Customers</p></div>
+      <div class="stat-box"><h3>350+</h3><p>Unique Designs</p></div>
+      <div class="stat-box"><h3>8 Yrs</h3><p>Of Excellence</p></div>
+      <div class="stat-box"><h3>4.9★</h3><p>Average Rating</p></div>
+    </div>
+    <div class="promise-grid rv">
+      <div class="promise-card"><div class="icon">👑</div><h4>Premium Quality</h4><p>Every shoe is crafted from top-grain leather and ethically sourced materials, inspected by hand before it reaches you.</p></div>
+      <div class="promise-card"><div class="icon">🚚</div><h4>Free Delivery</h4><p>Free shipping on all orders above ₹2,000. Delivered in 2–4 business days across India.</p></div>
+      <div class="promise-card"><div class="icon">🔄</div><h4>30-Day Returns</h4><p>Not the right fit? Return hassle-free within 30 days. Full refund, no questions asked.</p></div>
+      <div class="promise-card"><div class="icon">💎</div><h4>Exclusive Designs</h4><p>Our in-house design team creates silhouettes you won't find anywhere else — unique to VÉLOUR each season.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════
+     CONTACT
+══════════════════ -->
+<div class="page" id="page-contact">
+  <div class="contact-wrap">
+    <!-- LEFT: Info + Map -->
+    <div class="contact-left">
+      <span class="s-eye">✦ Reach Out</span>
+      <h2>Let's Start a Conversation</h2>
+      <p>Whether you have a question about an order, need styling advice, or want to collaborate — we'd love to hear from you.</p>
+      <div class="ci-item"><div class="ci-label">Email</div><a href="mailto:hello@velour.in">hello@velour.in</a></div>
+      <div class="ci-item"><div class="ci-label">Phone</div><p>+91 98765 43210</p></div>
+      <div class="ci-item"><div class="ci-label">Address</div><p>42, Linking Road, Bandra West,<br>Mumbai — 400050, India</p></div>
+      <div class="ci-item"><div class="ci-label">Store Hours</div><p>Monday – Saturday: 10am – 7pm IST<br>Sunday: 11am – 5pm IST</p></div>
+      <!-- GOOGLE MAP -->
+      <div class="map-box">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.5!2d72.8377!3d19.0596!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c9c676018b43%3A0x75f29a4205098f99!2sLinking%20Rd%2C%20Bandra%20West%2C%20Mumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="VÉLOUR Store Location">
+        </iframe>
+      </div>
+    </div>
+    <!-- RIGHT: Form -->
+    <div class="contact-right">
+      <span class="s-eye">✦ Send a Message</span>
+      <h2>We Reply Within 24 Hours</h2>
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" placeholder="Priya" id="cfname"></div>
+        <div class="form-group"><label>Last Name</label><input type="text" placeholder="Sharma" id="clname"></div>
+      </div>
+      <div class="form-group"><label>Email Address</label><input type="email" placeholder="priya@email.com" id="cemail"></div>
+      <div class="form-group"><label>Phone (optional)</label><input type="tel" placeholder="+91 98765 43210" id="cphone"></div>
+      <div class="form-group">
+        <label>Subject</label>
+        <select id="csubject">
+          <option value="">Select a topic</option>
+          <option>Order Query</option>
+          <option>Return / Exchange</option>
+          <option>Product Question</option>
+          <option>Size Advice</option>
+          <option>Collaboration</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Your Message</label><textarea placeholder="Tell us how we can help..." id="cmsg"></textarea></div>
+      <button class="submit-btn" onclick="submitForm()">Send Message →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// CURSOR
+const cd=document.getElementById('cd'),cr=document.getElementById('cr');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+document.querySelectorAll('button,a,.prc,.cpd,.promise-card,.cat-card,.rev-card,.ag-img,.bs-img').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+});
+(function cl(){requestAnimationFrame(cl);cd.style.left=mx+'px';cd.style.top=my+'px';rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cr.style.left=rx+'px';cr.style.top=ry+'px';})();
+
+// PAGE TRANSITIONS
+let cur='home';
+function goto(pg){
+  if(pg===cur)return;
+  const ov=document.getElementById('overlay');
+  ov.className='in';
+  setTimeout(()=>{
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    const target=document.getElementById('page-'+pg);
+    target.classList.add('active');
+    target.scrollTop=0;
+    cur=pg;
+    document.querySelectorAll('.navl a').forEach(a=>a.classList.toggle('active',a.dataset.p===pg));
+    // Nav bg logic
+    nav.classList.remove('scrolled');
+    ov.className='out';
+    setTimeout(()=>{ triggerReveals(target); },120);
+  },570);
+}
+
+// Nav scroll glass effect
+const nav=document.getElementById('nav');
+document.querySelectorAll('.page').forEach(pg=>{
+  pg.addEventListener('scroll',function(){
+    if(this.scrollTop>60) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  });
+});
+
+// SCROLL REVEAL
+function triggerReveals(container){
+  const els=container.querySelectorAll('.rv,.rvl,.rvr');
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');}});
+  },{threshold:.07});
+  els.forEach(el=>io.observe(el));
+}
+triggerReveals(document.getElementById('page-home'));
+
+// CATEGORY FILTER
+function filterCat(btn,cat){
+  document.querySelectorAll('.cfb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.cpd').forEach(c=>{
+    c.style.display=(cat==='all'||c.dataset.cat===cat)?'block':'none';
+  });
+}
+
+// WISHLIST
+document.querySelectorAll('.cpd-wish').forEach(b=>{
+  b.addEventListener('click',e=>{
+    e.stopPropagation();b.classList.toggle('lk');
+    showToast(b.classList.contains('lk')?'Added to wishlist ♡':'Removed from wishlist');
+  });
+});
+
+// CONTACT FORM
+function submitForm(){
+  const fn=document.getElementById('cfname').value.trim();
+  const em=document.getElementById('cemail').value.trim();
+  const msg=document.getElementById('cmsg').value.trim();
+  if(!fn||!em||!msg){showToast('Please fill all required fields');return;}
+  if(!em.includes('@')){showToast('Enter a valid email address');return;}
+  showToast('Message sent! We\'ll reply within 24hrs ✓');
+  ['cfname','clname','cemail','cphone','cmsg'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('csubject').value='';
+}
+
+// NEWSLETTER
+function nlSub(){
+  const v=document.getElementById('nlem').value.trim();
+  if(v&&v.includes('@')){showToast('✓ Welcome to VÉLOUR!');document.getElementById('nlem').value='';}
+  else showToast('Please enter a valid email');
+}
+
+// TOAST
+function showToast(m){
+  const t=document.getElementById('toast');
+  t.textContent=m;t.classList.add('on');
+  setTimeout(()=>t.classList.remove('on'),2700);
+}
+window.showToast=showToast;
+
+// IMAGE ERROR FALLBACK
+document.querySelectorAll('img').forEach(img=>{
+  img.onerror=function(){
+    this.src='https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&h=500&fit=crop&q=80';
+  };
+});
+</script>
+</body>
+</html>
